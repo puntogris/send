@@ -1,12 +1,6 @@
-import { dev } from '$app/environment';
-import { PRIVATE_AUTH_PASSWORD } from '$env/static/private';
+import { dev } from '$app/env';
+import { PRIVATE_AUTH_PASSWORD } from '$app/env/private';
 import { redirect } from '@sveltejs/kit';
-
-export async function load({ locals }) {
-	// if (locals.authenticated) {
-	// 	redirect(302, '/');
-	// }
-}
 
 export const actions = {
 	default: async ({ request, cookies }) => {

@@ -1,12 +1,13 @@
 <script lang="ts">
-	import { writeToClipboard } from '$lib/utils.js';
+	import { writeToClipboard } from '#lib/utils.js';
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import ClipboardIcon from '$lib/icons/clipboardIcon.svelte';
-	import CheckIcon from '$lib/icons/checkIcon.svelte';
+	import ClipboardIcon from '#lib/icons/clipboardIcon.svelte';
+	import CheckIcon from '#lib/icons/checkIcon.svelte';
 
 	let dowloadUrl = $derived(`${page.url.host}/${page.params.upload}`);
 	let copiedPressed = $state(false);
-	let timeout: NodeJS.Timeout;
+	let timeout: ReturnType<typeof setTimeout>;
 
 	function copyDownloadUrl() {
 		copiedPressed = true;
@@ -38,7 +39,7 @@
 					id="link"
 					readonly
 					value={dowloadUrl}
-					class="w-full rounded-xl border border-gray-200 bg-gray-50 py-3 pl-4 pr-14 text-sm text-gray-600 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+					class="w-full rounded-xl border border-gray-200 bg-gray-50 py-3 pr-14 pl-4 text-sm text-gray-600 outline-hidden focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
 				/>
 				<button
 					onclick={copyDownloadUrl}
@@ -57,7 +58,7 @@
 		<div class="h-px w-full bg-gray-100"></div>
 
 		<a
-			href="/"
+			href={resolve('/(home)')}
 			class="flex w-full items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-700 transition-all hover:border-gray-300 hover:bg-gray-50"
 		>
 			Send another file

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
-	import Button from '$lib/components/button.svelte';
+	import Button from '#lib/components/button.svelte';
 	import { toast } from 'svelte-sonner';
 
 	let { form }: PageProps = $props();
@@ -31,15 +31,17 @@
 
 		<div class="flex w-full flex-col gap-4">
 			<input
-				class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+				class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 outline-hidden transition-all placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
 				type="password"
 				name="password"
 				placeholder="Enter password"
 			/>
 			<Button
-				class="h-12 w-full rounded-xl bg-blue-600 text-base font-semibold text-white shadow-sm transition-all hover:bg-blue-700 hover:shadow-md active:scale-95"
-				type="submit">Login</Button
+				class="h-12 w-full rounded-xl bg-blue-600 text-base font-semibold text-white shadow-xs transition-all hover:bg-blue-700 hover:shadow-md active:scale-95"
+				type="submit"
 			>
+				Login
+			</Button>
 		</div>
 	</form>
 </div>

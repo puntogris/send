@@ -1,6 +1,7 @@
-import { db } from '$lib/server/drizzle.js';
-import { uploads, files } from '$lib/server/schema.js';
-import { error, json } from '@sveltejs/kit';
+import { db } from '#lib/server/drizzle.js';
+import { uploads, files } from '#lib/server/schema.js';
+import type { UploadFile } from '#lib/types.js';
+import { error } from '@sveltejs/kit';
 import { nanoid } from 'nanoid';
 
 export const POST = async ({ locals, request }) => {
@@ -8,9 +9,13 @@ export const POST = async ({ locals, request }) => {
 		return error(401, 'Not authed to do this!');
 	}
 	try {
-		const { uploadFiles, expireAt, expireDownloads } = await request.json();
+		const { uploadFiles, expireAt, expireDownloads } = (await request.json()) as {
+			uploadFiles: Pick<UploadFile, 'id' | 'name' | 'size'>[];
+			expireAt: string;
+			expireDownloads: number;
+		};
 
-		const fileNames = uploadFiles.map((f: any) => f.name).join('/!@#/');
+		const fileNames = uploadFiles.map((file) => file.name).join('/!@#/');
 
 		const result = await db.transaction(async (tx) => {
 			let uploadId;
@@ -52,7 +57,7 @@ export const POST = async ({ locals, request }) => {
 			return uploadId;
 		});
 
-		return json({ upload: result });
+		return Response.json({ upload: result });
 	} catch (err) {
 		console.error(err);
 		return error(404, 'Bad request!');

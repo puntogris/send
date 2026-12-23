@@ -1,6 +1,6 @@
-import { db } from '$lib/server/drizzle.js';
-import { files, uploads } from '$lib/server/schema.js';
-import { error, redirect } from '@sveltejs/kit';
+import { db } from '#lib/server/drizzle.js';
+import { files, uploads } from '#lib/server/schema.js';
+import { error } from '@sveltejs/kit';
 import { and, eq, lte } from 'drizzle-orm';
 
 export async function load({ params }) {

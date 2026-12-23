@@ -1,4 +1,3 @@
-
 export interface FiltersStore {
 	files: File[];
 	remove: (file: File) => void;

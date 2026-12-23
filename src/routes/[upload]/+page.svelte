@@ -1,11 +1,12 @@
 <script lang="ts">
-	import DownloadIcon from '$lib/icons/downloadIcon.svelte';
-	import FileIcon from '$lib/icons/fileIcon.svelte';
-	import type { SendFile } from '$lib/server/schema.js';
-	import { getFormattedFileSize } from '$lib/utils.js';
+	import DownloadIcon from '#lib/icons/downloadIcon.svelte';
+	import FileIcon from '#lib/icons/fileIcon.svelte';
+	import type { SendFile } from '#lib/server/schema.js';
+	import { getFormattedFileSize } from '#lib/utils.js';
 	import { toast } from 'svelte-sonner';
+	import type { PageProps } from './$types';
 
-	export let data;
+	let { data }: PageProps = $props();
 
 	async function downloadFile(file: SendFile) {
 		const loadingToast = toast.loading('Dowloading file...');
@@ -47,12 +48,12 @@
 		</div>
 
 		<div class="flex flex-col gap-3">
-			{#each data.files as file}
+			{#each data.files as file (file.id)}
 				<div
 					class="group relative flex min-w-96 items-center gap-4 rounded-xl border border-gray-100 bg-gray-50 p-4 transition-all hover:border-blue-200 hover:bg-blue-50/30"
 				>
 					<div
-						class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-white shadow-sm"
+						class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-white shadow-xs"
 					>
 						<FileIcon class="size-6 text-blue-500" />
 					</div>
@@ -63,8 +64,8 @@
 					</div>
 
 					<button
-						on:click={() => downloadFile(file)}
-						class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white text-blue-600 shadow-sm transition-all hover:bg-blue-600 hover:text-white hover:shadow-md"
+						onclick={() => downloadFile(file)}
+						class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white text-blue-600 shadow-xs transition-all hover:bg-blue-600 hover:text-white hover:shadow-md"
 						title="Download file"
 					>
 						<DownloadIcon class="size-5" />

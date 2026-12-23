@@ -1,6 +1,10 @@
+<script lang="ts">
+	let { class: className }: { class?: string } = $props();
+</script>
+
 <svg
 	xmlns="http://www.w3.org/2000/svg"
-	class={$$props.class}
+	class={className}
 	width="24"
 	height="24"
 	viewBox="0 0 24 24"

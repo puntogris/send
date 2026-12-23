@@ -4,6 +4,8 @@ A temporal storage app for personal use, highly inspired by Firefox Send.
 
 ## Dev
 
+Use Bun with Node.js 22.17+ (22.x) or Node.js 24+.
+
 ### Used
 
 This project is currently configured with the following services. You can adapt them to your specific requirements.

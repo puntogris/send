@@ -1,13 +1,27 @@
 <script lang="ts">
+	import type { HTMLButtonAttributes } from 'svelte/elements';
 	import { twMerge } from 'tailwind-merge';
 
-	export let variant: 'solid' | 'outline' | 'ghost' = 'solid';
-	export let onClick: () => void = () => {};
-	export let loading = false;
+	type Props = Omit<HTMLButtonAttributes, 'class' | 'onclick'> & {
+		class?: string;
+		variant?: 'solid' | 'outline' | 'ghost';
+		onClick?: () => void;
+		loading?: boolean;
+	};
+
+	let {
+		variant = 'solid',
+		onClick,
+		loading = false,
+		disabled,
+		class: className,
+		children,
+		...attributes
+	}: Props = $props();
 </script>
 
 <button
-	{...$$props}
+	{...attributes}
 	class={twMerge(
 		'flex items-center justify-center rounded-lg border px-5 py-2 text-sm',
 		variant === 'solid'
@@ -15,10 +29,10 @@
 			: variant === 'outline'
 				? 'border-blue-400 text-blue-600 hover:border-blue-500'
 				: 'border-transparent text-white hover:text-blue-500',
-		$$props.class
+		className
 	)}
-	disabled={loading || $$props.disabled}
-	on:click={onClick}
+	disabled={loading || disabled}
+	onclick={onClick}
 >
 	{#if loading}
 		<div
@@ -30,6 +44,6 @@
 			aria-label="loading"
 		></div>
 	{:else}
-		<slot />
+		{@render children?.()}
 	{/if}
 </button>

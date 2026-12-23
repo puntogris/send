@@ -1,12 +1,13 @@
 <script lang="ts">
-	import XIcon from '$lib/icons/xIcon.svelte';
-	import FileIcon from '$lib/icons/fileIcon.svelte';
-	import CirclePlusIcon from '$lib/icons/circlePlusIcon.svelte';
-	import { getFilesStore } from '$lib/stores.svelte';
-	import { getFormattedFileSize, calculateFutureDate } from '$lib/utils';
-	import type { UploadFile } from '$lib/types';
+	import XIcon from '#lib/icons/xIcon.svelte';
+	import FileIcon from '#lib/icons/fileIcon.svelte';
+	import CirclePlusIcon from '#lib/icons/circlePlusIcon.svelte';
+	import { getFilesStore } from '#lib/stores.svelte.js';
+	import { getFormattedFileSize, calculateFutureDate } from '#lib/utils.js';
+	import type { UploadFile } from '#lib/types.js';
 	import { goto } from '$app/navigation';
-	import Button from '$lib/components/button.svelte';
+	import { resolve } from '$app/paths';
+	import Button from '#lib/components/button.svelte';
 	import { toast } from 'svelte-sonner';
 
 	let isUploading = $state(false);
@@ -72,9 +73,9 @@
 			}
 			const { uploadId } = await completeUpload(uploadFiles);
 
-			goto(`/${uploadId}/completed`);
-		} catch (e: any) {
-			toast.error(e.message);
+			goto(resolve('/[upload]/completed', { upload: uploadId }));
+		} catch (e) {
+			toast.error(e instanceof Error ? e.message : 'Error uploading files.');
 		} finally {
 			isUploading = false;
 		}
@@ -122,7 +123,7 @@
 </script>
 
 <div class="mx-auto flex w-full max-w-2xl flex-col gap-6">
-	<div class="flex flex-col gap-4 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
+	<div class="flex flex-col gap-4 rounded-3xl border border-gray-200 bg-white p-6 shadow-xs">
 		<div class="flex items-center justify-between border-b border-gray-100 pb-4">
 			<h2 class="text-lg font-semibold text-gray-900">Selected Files</h2>
 			<span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
@@ -131,12 +132,12 @@
 		</div>
 
 		<div class="custom-scrollbar flex max-h-[400px] flex-col gap-3 overflow-y-auto pr-2">
-			{#each filesStore.files as file}
+			{#each filesStore.files as file (file.name)}
 				<div
 					class="group relative flex items-center gap-4 rounded-xl border border-gray-100 bg-gray-50 p-3 transition-all hover:border-blue-200 hover:bg-blue-50/30"
 				>
 					<div
-						class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-white shadow-sm"
+						class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-white shadow-xs"
 					>
 						<FileIcon class="size-6 text-blue-500" />
 					</div>
@@ -148,7 +149,7 @@
 
 					<button
 						onclick={() => removeFile(file)}
-						class="flex size-8 shrink-0 items-center justify-center rounded-lg text-gray-400 opacity-0 transition-all hover:bg-red-50 hover:text-red-500 group-hover:opacity-100"
+						class="flex size-8 shrink-0 items-center justify-center rounded-lg text-gray-400 transition-all group-focus-within:opacity-100 group-hover:opacity-100 hover:bg-red-50 hover:text-red-500 [@media(hover:hover)]:opacity-0"
 						aria-label="Remove file"
 					>
 						<XIcon class="size-5" />
@@ -174,24 +175,27 @@
 		</div>
 	</div>
 
-	<div class="flex flex-col gap-6 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
+	<div class="flex flex-col gap-6 rounded-3xl border border-gray-200 bg-white p-6 shadow-xs">
 		<div class="flex flex-col gap-4">
 			<h2 class="text-lg font-semibold text-gray-900">Transfer Options</h2>
 
 			<div class="grid gap-6 sm:grid-cols-2">
 				<div class="flex flex-col gap-2">
-					<label class="text-sm font-medium text-gray-700">Expires after downloads</label>
+					<label for="expire-downloads" class="text-sm font-medium text-gray-700">
+						Expires after downloads
+					</label>
 					<div class="relative">
 						<select
+							id="expire-downloads"
 							bind:value={selectedDowloads}
-							class="w-full appearance-none rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm font-medium text-gray-900 outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+							class="w-full appearance-none rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm font-medium text-gray-900 outline-hidden transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
 						>
-							{#each expireOptions.byDownloads as dowloads}
+							{#each expireOptions.byDownloads as dowloads (dowloads.value)}
 								<option value={dowloads.value}>{dowloads.label}</option>
 							{/each}
 						</select>
 						<div
-							class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-500"
+							class="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-gray-500"
 						>
 							<svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 								<path
@@ -206,18 +210,21 @@
 				</div>
 
 				<div class="flex flex-col gap-2">
-					<label class="text-sm font-medium text-gray-700">Expires after time</label>
+					<label for="expire-time" class="text-sm font-medium text-gray-700">
+						Expires after time
+					</label>
 					<div class="relative">
 						<select
+							id="expire-time"
 							bind:value={selectedDate}
-							class="w-full appearance-none rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm font-medium text-gray-900 outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+							class="w-full appearance-none rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm font-medium text-gray-900 outline-hidden transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
 						>
-							{#each expireOptions.byDate as date}
+							{#each expireOptions.byDate as date (date.value)}
 								<option value={date.value}>{date.label}</option>
 							{/each}
 						</select>
 						<div
-							class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-500"
+							class="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-gray-500"
 						>
 							<svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 								<path
@@ -237,7 +244,7 @@
 			onClick={uploadFiles}
 			loading={isUploading}
 			variant="solid"
-			class="h-12 w-full rounded-xl bg-blue-600 text-base font-semibold text-white shadow-sm transition-all hover:bg-blue-700 hover:shadow-md active:scale-95 disabled:opacity-70"
+			class="h-12 w-full rounded-xl bg-blue-600 text-base font-semibold text-white shadow-xs transition-all hover:bg-blue-700 hover:shadow-md active:scale-95 disabled:opacity-70"
 		>
 			{isUploading ? 'Uploading...' : 'Transfer Files'}
 		</Button>

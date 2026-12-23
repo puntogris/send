@@ -6,7 +6,7 @@ import {
 	PRIVATE_S3_REGION,
 	PRIVATE_S3_BUCKET,
 	PRIVATE_S3_PREFIX
-} from '$env/static/private';
+} from '$app/env/private';
 import { GetObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 

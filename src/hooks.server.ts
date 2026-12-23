@@ -1,4 +1,4 @@
-import { PRIVATE_AUTH_PASSWORD } from '$env/static/private';
+import { PRIVATE_AUTH_PASSWORD } from '$app/env/private';
 
 export async function handle({ event, resolve }) {
 	const authCookie = event.cookies.get('auth');

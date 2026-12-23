@@ -1,6 +1,6 @@
 <script lang="ts">
-	import CirclePlusIcon from '$lib/icons/circlePlusIcon.svelte';
-	import { getFilesStore } from '$lib/stores.svelte';
+	import CirclePlusIcon from '#lib/icons/circlePlusIcon.svelte';
+	import { getFilesStore } from '#lib/stores.svelte.js';
 	import { twMerge } from 'tailwind-merge';
 
 	const filesStore = getFilesStore();
@@ -15,7 +15,7 @@
 		isDragging = true;
 	}
 
-	function handleDragLeave(event: DragEvent) {
+	function handleDragLeave() {
 		isDragging = false;
 	}
 
@@ -45,8 +45,10 @@
 	<div class="flex flex-col items-center gap-8 text-center">
 		<div class="relative">
 			<div
-				class="absolute -inset-4 animate-pulse rounded-full bg-blue-50 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-				class:opacity-100={isDragging}
+				class={[
+					'absolute -inset-4 animate-pulse rounded-full bg-blue-50 transition-opacity duration-500 group-hover:opacity-100',
+					isDragging ? 'opacity-100' : 'opacity-0'
+				]}
 			></div>
 			<CirclePlusIcon
 				class={twMerge(
@@ -66,7 +68,7 @@
 		<div class="flex flex-col items-center gap-2 pt-2">
 			<label
 				for="upload"
-				class="group relative cursor-pointer overflow-hidden rounded-xl bg-blue-600 px-8 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-blue-700 hover:shadow-md active:scale-95"
+				class="group relative cursor-pointer overflow-hidden rounded-xl bg-blue-600 px-8 py-2.5 text-sm font-medium text-white shadow-xs transition-all hover:bg-blue-700 hover:shadow-md active:scale-95"
 			>
 				<span class="relative z-10">Select files</span>
 			</label>

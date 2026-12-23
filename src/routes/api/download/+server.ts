@@ -1,7 +1,7 @@
-import { db } from '$lib/server/drizzle.js';
-import { getDownloadUrl } from '$lib/server/s3.js';
-import { uploads, files } from '$lib/server/schema.js';
-import { error, json } from '@sveltejs/kit';
+import { db } from '#lib/server/drizzle.js';
+import { getDownloadUrl } from '#lib/server/s3.js';
+import { uploads, files } from '#lib/server/schema.js';
+import { error } from '@sveltejs/kit';
 import { and, eq, gte, lte } from 'drizzle-orm';
 
 export const POST = async ({ request }) => {
@@ -40,5 +40,5 @@ export const POST = async ({ request }) => {
 		.set({ downloads: file.downloads + 1 })
 		.where(eq(files.id, file.id));
 
-	return json({ url });
+	return Response.json({ url });
 };

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getFilesStore } from '$lib/stores.svelte';
+	import { getFilesStore } from '#lib/stores.svelte.js';
 	import Home from './home.svelte';
 	import Upload from './upload.svelte';
 

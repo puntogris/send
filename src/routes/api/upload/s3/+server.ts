@@ -1,5 +1,5 @@
-import { error, json } from '@sveltejs/kit';
-import { getUploadUrl } from '$lib/server/s3.js';
+import { error } from '@sveltejs/kit';
+import { getUploadUrl } from '#lib/server/s3.js';
 
 export const POST = async ({ locals }) => {
 	if (!locals.authenticated) {
@@ -9,5 +9,5 @@ export const POST = async ({ locals }) => {
 	const id = crypto.randomUUID();
 	const url = await getUploadUrl(id);
 
-	return json({ url, method: 'PUT', id });
+	return Response.json({ url, method: 'PUT', id });
 };
